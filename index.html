@@ -1,38 +1,80 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Happy Birthday ❤️</title>
-  <link rel="stylesheet" href="style.css"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sayang 💖</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="hearts"></div>
 
-  <section class="hero">
-    <h1>Happy Birthday Sayang 🎂</h1>
-    <p class="subtitle">Untuk insan paling special dalam hidup aku 💖</p>
+<audio id="introMusic" autoplay loop>
+<source src="assets/intro.m4a" type="audio/mp4">
+</audio>
 
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1200&auto=format&fit=crop" alt="Birthday">
-      
-      <p>
-        Terima kasih sebab sentiasa ada.  
-        Aku harap tahun ni penuh dengan kebahagiaan, rezeki, kesihatan dan semua benda baik untuk awak ✨
-      </p>
+<audio id="endingMusic">
+<source src="assets/ending.mp3" type="audio/mpeg">
+</audio>
 
-      <p>
-        Semoga hubungan kita terus kuat dan penuh dengan kenangan cantik 💕
-      </p>
+<div class="floating-hearts"></div>
 
-      <button onclick="showMessage()">Klik sini 💌</button>
+<section class="screen active" id="intro">
+<div class="card">
+<h1>Hi sayangg... ada suprisee untuk awak 💗</h1>
+<button onclick="nextScreen('countdown')">Tekan sini hehe ✨</button>
+</div>
+</section>
 
-      <div id="hiddenMessage" class="hidden">
-        I love you more than words can explain ❤️
-      </div>
-    </div>
-  </section>
+<section class="screen" id="countdown">
+<div class="card">
+<h1>Birthday Countdown 🎂</h1>
+<div id="timer"></div>
+<button onclick="nextScreen('slideshow')">Next 💖</button>
+</div>
+</section>
 
-  <script src="script.js"></script>
+<section class="screen" id="slideshow">
+<div class="card">
+<h1>Our Memories 🥺</h1>
+<img id="slideImage" src="assets/photo1.jpg">
+<p id="slideText"></p>
+<button onclick="nextScreen('candle')">Next 🎂</button>
+</div>
+</section>
+
+<section class="screen" id="candle">
+<div class="card">
+<h1>Tiup lilin birthday 🎂</h1>
+<div id="cake">🕯️🕯️🕯️</div>
+<button onclick="blowCandle()">Tiup Lilin 💨</button>
+<p id="cakeMsg"></p>
+<button id="toGame" style="display:none;" onclick="nextScreen('heartsGame')">Next 💖</button>
+</div>
+</section>
+
+<section class="screen" id="heartsGame">
+<div class="card">
+<h1>Catch The Hearts 💖</h1>
+<p>Catch 10 hearts for special message!</p>
+<div id="score">Score: 0</div>
+<div id="gameArea"></div>
+<div id="specialMessage"></div>
+<button id="lastBtn" style="display:none;" onclick="showEnding()">Last Surprise ✨</button>
+</div>
+</section>
+
+<section class="screen" id="ending">
+<div class="card">
+<h1>Happy Birthday Sayang 🎂💖</h1>
+<p>Terima kasih sebab hadir dalam hidup saya.</p>
+<p>Awak seorang yang ceria, kelakar, serius dan happy go lucky 🥺</p>
+<p>Saya sayang sangat dekat awak 💗</p>
+<p>Semoga birthday awak penuh kebahagiaan dan senyuman ✨</p>
+<h2>I Love You Sayang 💕</h2>
+</div>
+</section>
+
+<script src="script.js"></script>
 </body>
 </html>
